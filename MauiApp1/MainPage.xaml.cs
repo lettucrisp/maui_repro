@@ -1,4 +1,6 @@
-﻿namespace MauiApp1;
+﻿using System.Windows.Input;
+
+namespace MauiApp1;
 
 public partial class MainPage : ContentPage
 {
@@ -7,17 +9,26 @@ public partial class MainPage : ContentPage
 	public MainPage()
 	{
 		InitializeComponent();
+        BindingContext = this;
 	}
 
-	private void OnCounterClicked(object? sender, EventArgs e)
-	{
+    public ICommand TapCommand => new Command(() =>
+    {
 		count++;
 
 		if (count == 1)
-			CounterBtn.Text = $"Clicked {count} time";
+			CounterLabel.Text = $"Clicked {count} time";
 		else
-			CounterBtn.Text = $"Clicked {count} times";
+			CounterLabel.Text = $"Clicked {count} times";
+    });
 
-		SemanticScreenReader.Announce(CounterBtn.Text);
-	}
+    public ICommand PointerEnteredCommand => new Command(() =>
+    {
+        BorderWithPointer.BackgroundColor = Colors.LightGreen;
+    });
+
+    public ICommand PointerExitedCommand => new Command(() =>
+    {
+        BorderWithPointer.BackgroundColor = Colors.Gray;
+    });
 }
